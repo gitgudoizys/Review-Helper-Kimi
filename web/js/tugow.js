@@ -198,7 +198,7 @@ function frame(now) {
   sweep();
   if (!eng.tracked.size) return;
   if (now - eng.latest >= 30) {
-    for (const r of engine.tracked.values()) if (r.visible) paint(r, now);
+    for (const r of eng.tracked.values()) if (r.visible) paint(r, now);
     eng.latest = now;
   }
   eng.running = true;

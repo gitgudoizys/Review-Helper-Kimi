@@ -44,7 +44,7 @@ function linkSection(tables) {
     clear(out).append(
       h('p', {}, 'Correlation r = ', h('b', {}, two(pearson(pts))), ` · rank correlation ${two(spearman(pts))} · ${pts.length} points`),
       chartBox(() => ({ type: 'scatter', data: { datasets: [{ data: pts, backgroundColor: '#a855f7', pointRadius: 4 }] },
-        options: { plugins: { legend: { display: false }, tooltip: { callbacks: { label: i => `${pts[i.dataIndex].label}: ${two(pts[i.dataIndex].x)} → ${two(pts[i.dataIndex].y)}` } } },
+        options: { plugins: { legend: { display: false }, tooltip: { callbacks: { label: i => `${pts[i.dataIndex].label}: ${two(pts[i.dataIndex].x)} → ${pts[i.dataIndex].y}` } } },
           scales: { x: { title: { display: true, text: METRICS[metric] } }, y: { title: { display: true, text: 'category score' } } } } }), 'short'),
       h('h3', { class: 'mt' }, 'Which asps number tracks each category’s score? (r)'),
       table(['Category', ...Object.values(METRICS), 'n'], ['', ...CATEGORIES].map(c => {
