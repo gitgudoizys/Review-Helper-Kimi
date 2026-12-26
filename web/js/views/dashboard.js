@@ -215,7 +215,7 @@ export async function dashboard(root, openGallery) {
     });
   } };
   // these three charts share a narrow 3-column grid: tick labels are truncated so long titles never
-  //  spill past the left edge (the tooltip still shows the full title from data.labels)
+  // spill past the left edge (the tooltip still shows the full title from data.labels)
   const tickTrunc = (list) => ({ autoSkip: false, font: { size: 10.5 }, callback: (_v, i) => { if (list[i].tick) return list[i].tick; const t = list[i].title; return t.length > 26 ? t.slice(0, 25) + '…' : t; } });
   const nineBox = chartBox(() => ({
     type: 'bar',
