@@ -2,6 +2,7 @@ import { h, clear, scoreColor, scorePill, fmt } from '../ui.js';
 import { get, post } from '../api.js';
 import { chartBox, episodeChart, overlayEpisodeChart, musicChart, destroyCharts, pal, CATEGORIES, nameColors } from '../charts.js';
 import { fluidRadar, breakdown } from '../radar.js';
+import { aspsForShow } from '../asps.js';
 import { card, collapsible, bingeMeter, loading } from './common.js';
 import { gradeRank, gradeColor, gradeStyle, tagToInstallment } from '../grades.js';
 import { episodeView } from '../epgraphs/index.js';
@@ -40,6 +41,7 @@ export async function showView(root, name) {
   const share = f => scores.length ? +(scores.filter(f).length / scores.length * 100).toFixed(1) : 0;
   const z = share(s => s >= 9 && s < 10), v = share(s => s >= 10);
   const square = (label, value, color) => h('div', { class: 'sq' }, h('b', { style: { color: color || 'var(--text)' } }, value), h('span', {}, label));
+  aspsForShow(root, a.name);
   root.append(h('div', { class: 'page fade' },
     h('div', { class: 'row between' }, h('a', { href: '#/library', class: 'muted' }, '← Library')),
     h('div', { class: 'row between', style: { margin: '6px 0 8px' } }, h('div', { class: 'row', style: { gap: '12px' } }, h('h1', { style: { margin: 0 } }, a.title), a.dropped ? h('span', { class: 'pill dropped' }, 'dropped') : null),
@@ -301,7 +303,7 @@ function arcsCard(cur, arcRows, avgArcs, allInsts) {
   };
   let arcSort = 'official';
   const tableHost = h('div', {});
-  const decorate = (x) => ({ ...x, rank: rankByName.get(x.name) ?? null, seasonNum: (/(\d+)/.exec(x.inst || '') || [])[1] });
+  const decorate = (x) => ({ ...x, rank: rankByName.get(x.name) ?? null, seasonNum: (/(/d+)/.exec(x.inst || '') || [])[1] });
   const drawTable = () => {
     const rows = arcRows.map(decorate).sort((x, y) => {
       if (arcSort === 'official') return (y.rating ?? -1) - (x.rating ?? -1) || (instOrder.get(x.inst) ?? 0) - (instOrder.get(y.inst) ?? 0);
