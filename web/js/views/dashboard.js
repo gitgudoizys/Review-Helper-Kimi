@@ -1,6 +1,7 @@
 import { h, clear, scoreColor, fmt } from '../ui.js';
 import { get } from '../api.js';
 import { watchConstellation } from '../constellation.js';
+import { aspsCard } from '../asps.js';
 import { markovCard } from '../markov.js';
 import { chartBox, ratingHistChart, CAT_SHORT, pal } from '../charts.js';
 import { statCard, card, showCard, loading, bingeLevel, BINGE_COLORS } from './common.js';
@@ -214,7 +215,7 @@ export async function dashboard(root, openGallery) {
     });
   } };
   // these three charts share a narrow 3-column grid: tick labels are truncated so long titles never
-  //  spill past the left edge (the tooltip still shows the full title from data.labels)
+  // spill past the left edge (the tooltip still shows the full title from data.labels)
   const tickTrunc = (list) => ({ autoSkip: false, font: { size: 10.5 }, callback: (_v, i) => { if (list[i].tick) return list[i].tick; const t = list[i].title; return t.length > 26 ? t.slice(0, 25) + '…' : t; } });
   const nineBox = chartBox(() => ({
     type: 'bar',
@@ -268,7 +269,7 @@ export async function dashboard(root, openGallery) {
       card('Most-credited composers', '2+ mentions', d.composers.length
         ? h('table', { class: 't' }, d.composers.map(c => h('tr', {}, h('td', {}, c.name), h('td', { class: 'muted' }, `${c.count}×`))))
         : h('div', { class: 'empty' }, 'No composer is credited twice yet.')))));
-  root.lastElementChild.append(watchConstellation(d.shows));
+  root.lastElementChild.append(watchConstellation(d.shows), aspsCard());
   drawDist(); drawLolli();
 }
 
